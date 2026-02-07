@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 20% 9%;
+    --foreground: 36 33% 94%;
+    --card: 30 16% 13%;
+    --card-foreground: 36 33% 94%;
+    --popover: 30 16% 13%;
+    --popover-foreground: 36 33% 94%;
+    --primary: 40 43% 61%;
+    --primary-foreground: 30 20% 9%;
+    --secondary: 25 76% 31%;
+    --secondary-foreground: 36 33% 94%;
+    --muted: 30 16% 18%;
+    --muted-foreground: 30 12% 58%;
+    --accent: 40 43% 61%;
+    --accent-foreground: 30 20% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 16% 22%;
+    --input: 30 16% 22%;
+    --ring: 40 43% 61%;
+    --radius: 1rem;
+    
+    --gold: #c9a86c;
+    --gold-light: #e0c99a;
+    --gold-dark: #9a7b4a;
+    --bg-dark: #1a1612;
+    --bg-card: #252019;
+    --text-cream: #f5f0e8;
+    --text-muted: #a89b8c;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#1a1612] text-[#f5f0e8] antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .font-accent {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  .text-gold {
+    color: var(--gold);
+  }
+  
+  .bg-gold {
+    background-color: var(--gold);
+  }
+  
+  .border-gold {
+    border-color: var(--gold);
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 30px rgba(201, 168, 108, 0.4),
+                0 0 60px rgba(201, 168, 108, 0.2);
+  }
+  
+  .glow-gold-hover:hover {
+    box-shadow: 0 0 40px rgba(201, 168, 108, 0.5),
+                0 0 80px rgba(201, 168, 108, 0.3);
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  }
+  
+  .text-gradient-gold {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .glass-card {
+    background: rgba(37, 32, 25, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 168, 108, 0.15);
+  }
+  
+  .card-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+  
+  .tilt-3d {
+    transition: transform 0.3s ease-out;
+    transform-style: preserve-3d;
+  }
+  
+  .floating {
+    animation: floating 6s ease-in-out infinite;
+  }
+  
+  .floating-delayed {
+    animation: floating 6s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+  
+  .pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(201, 168, 108, 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(201, 168, 108, 0.3),
+                0 0 40px rgba(201, 168, 108, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(201, 168, 108, 0.5),
+                0 0 80px rgba(201, 168, 108, 0.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+.star-animate {
+  animation: starPulse 1.5s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1612;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3329;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a86c;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(201, 168, 108, 0.3);
+  color: #f5f0e8;
+}
